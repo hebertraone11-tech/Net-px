@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jogo Tigrinho - BET PX</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom, #ffecb3, #ffab91);
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background-color: #ff7043;
+      color: white;
+      padding: 20px;
+      font-size: 2em;
+    }
+    .game-container {
+      margin: 20px auto;
+      width: 90%;
+      max-width: 500px;
+      background: #fff3e0;
+      padding: 20px;
+      border-radius: 20px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+    .tigrinho {
+      width: 150px;
+      margin: 20px auto;
+    }
+    button {
+      background-color: #ff7043;
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      font-size: 1.2em;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+    button:hover {
+      background-color: #ff5722;
+    }
+    .credits {
+      font-size: 1.5em;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>Jogo Tigrinho - BET PX</header>
+
+  <div class="game-container">
+    <img src="https://i.imgur.com/3M3F8VG.png" alt="Tigrinho" class="tigrinho">
+    <div class="credits">Seus créditos: <span id="credits">0</span> BET PX</div>
+    <!-- Botão que leva para o checkout da Kiwify -->
+    <button onclick="window.location.href='https://pay.kiwify.com.br/enriE1L'">
+      Comprar 100 BET PX – R$10
+    </button>
+  </div>
+
+  <script>
+    let credits = 0;
+
+    // Aqui você pode salvar os créditos no localStorage para persistência
+    function loadCredits() {
+      const saved = localStorage.getItem('betpx_credits');
+      credits = saved ? parseInt(saved) : 0;
+      document.getElementById('credits').innerText = credits;
+    }
+
+    function saveCredits() {
+      localStorage.setItem('betpx_credits', credits);
+    }
+
+    // Simulação: por padrão, ganha os créditos depois que o usuário compra
+    // Você precisará vincular manualmente — por exemplo, na página de "obrigado" da Kiwify
+    // ou avisar o usuário para voltar e clicar em algo para liberar os créditos
+
+    window.onload = loadCredits;
+  </script>
+
+</body>
+</html>
